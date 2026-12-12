@@ -1,0 +1,21 @@
+{
+  "name": "taptest-execution-worker",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4 <23 || >=24.22.1 <25 || >=26.12.1"
+  },
+  "scripts": {
+    "appium:start": "appium --address 127.0.0.1 --port 4723 --use-drivers flutter-integration",
+    "smoke:android": "node --test smoke/android-transfer.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "appium": "3.9.1",
+    "appium-flutter-integration-driver": "2.0.3",
+    "typescript": "5.9.3",
+    "webdriverio": "10.2.0"
+  }
+}

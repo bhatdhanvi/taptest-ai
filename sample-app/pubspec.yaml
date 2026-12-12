@@ -1,0 +1,21 @@
+name: taptest_sample_bank
+description: "Synthetic Android banking app for the TapTest AI demo."
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.1.0
+
+dev_dependencies:
+  appium_flutter_server: 0.0.33
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
