@@ -12,7 +12,7 @@ void main() {
   testWidgets('shows the beneficiary and subtracts the sent amount', (
     tester,
   ) async {
-    await tester.pumpWidget(const TapTestBankApp());
+    await tester.pumpWidget(createBankApp());
     expect(find.text('Taylor Reed'), findsOneWidget);
     expect(find.text(r'$250.00'), findsOneWidget);
 
@@ -23,7 +23,7 @@ void main() {
   });
 
   testWidgets('allows the exact available balance', (tester) async {
-    await tester.pumpWidget(const TapTestBankApp());
+    await tester.pumpWidget(createBankApp());
 
     await submitTransfer(tester, '250');
 
@@ -35,7 +35,7 @@ void main() {
     testWidgets('preserves the balance for invalid input "$input"', (
       tester,
     ) async {
-      await tester.pumpWidget(const TapTestBankApp());
+      await tester.pumpWidget(createBankApp());
 
       await submitTransfer(tester, input);
 
@@ -49,7 +49,7 @@ void main() {
   }
 
   testWidgets('rejects a transfer one cent over the balance', (tester) async {
-    await tester.pumpWidget(const TapTestBankApp());
+    await tester.pumpWidget(createBankApp());
 
     await submitTransfer(tester, '250.01');
 
@@ -61,7 +61,7 @@ void main() {
   testWidgets('the seeded fixture displays false success on an overdraft', (
     tester,
   ) async {
-    await tester.pumpWidget(const TapTestBankApp(seedOverdraftDefect: true));
+    await tester.pumpWidget(createBankApp(seedOverdraftDefect: true));
 
     await submitTransfer(tester, '250.01');
 

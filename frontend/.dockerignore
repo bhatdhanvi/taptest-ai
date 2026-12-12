@@ -1,0 +1,8 @@
+*
+!pubspec.yaml
+!pubspec.lock
+!nginx.conf
+!lib/
+!lib/**
+!web/
+!web/**

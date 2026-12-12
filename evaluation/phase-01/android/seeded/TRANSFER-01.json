@@ -1,0 +1,16 @@
+{
+  "criterion": "TRANSFER-01",
+  "buildMode": "seeded",
+  "androidSerial": "emulator-5554",
+  "amount": "20.50",
+  "expected": {
+    "status": "Transfer complete",
+    "balance": "$229.50"
+  },
+  "actual": {
+    "status": "Transfer complete",
+    "balance": "$229.50"
+  },
+  "outcome": "passed",
+  "screenshot": "TRANSFER-01.png"
+}

@@ -1,0 +1,67 @@
+name: taptest
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-taptest}
+      POSTGRES_USER: ${POSTGRES_USER:-taptest}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-taptest_local}
+    volumes:
+      - taptest_db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+
+  ai-service:
+    build: ./ai-service
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+    ports:
+      - "127.0.0.1:${TAPTEST_AI_PORT:-18000}:8000"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health', timeout=3).close()"
+      interval: 5s
+      timeout: 4s
+      retries: 10
+
+  backend:
+    build: ./backend
+    environment:
+      TAPTEST_BACKEND_BIND_ADDRESS: 0.0.0.0
+      TAPTEST_DB_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-taptest}
+      POSTGRES_USER: ${POSTGRES_USER:-taptest}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-taptest_local}
+      TAPTEST_AI_URL: http://ai-service:8000
+    depends_on:
+      postgres:
+        condition: service_healthy
+      ai-service:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${TAPTEST_BACKEND_PORT:-18080}:8080"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/actuator/health/readiness"]
+      interval: 5s
+      timeout: 8s
+      retries: 10
+      start_period: 10s
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "127.0.0.1:${TAPTEST_WEB_PORT:-3001}:80"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/index.html"]
+      interval: 5s
+      timeout: 4s
+      retries: 5
+
+volumes:
+  taptest_db:

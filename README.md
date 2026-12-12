@@ -4,13 +4,21 @@
 An end-to-end AI-powered QA platform, with Android mobile application testing as the first implementation. Specialized agents cooperate to analyze requirements, design tests, generate automation, execute approved tests through real tools, investigate failures and produce evidence-backed reports. This covers the QA lifecycle within SDLC, not the entire SDLC.
 
 ## Start here
-1. Open this folder in VS Code or a terminal.
-2. Initialize Git if this is a new repository (`git init -b main`).
-3. Launch Codex in this folder and submit the contents of CODEX_START.md.
-4. Read docs/PROGRESS.md for the current milestone.
 
-## Proposed stack
-Flutter Web; Java 21/Spring Boot/PostgreSQL; Python/FastAPI/OpenAI Agents SDK; Node.js/TypeScript/WebdriverIO/Appium Flutter Integration Driver; sample Flutter Android banking app; REST and SSE; GitHub Actions and Docker where appropriate.
+From the repository root with Docker Desktop running:
+
+```sh
+docker compose up --build -d --wait
+```
+
+Open the [web workspace](http://127.0.0.1:3001/).
+
+- [Run locally](docs/LOCAL_DEVELOPMENT.md) for Flutter Web, the Android demo and local services.
+- [Phase 1 scope and checklist](phases/01-foundation-and-android-demo.md).
+- [Verification results and Android evidence](docs/PROGRESS.md).
+
+## Stack
+Flutter Web and Android, Java 21/Spring Boot/PostgreSQL, Python 3.12/FastAPI, and Node.js/TypeScript/WebdriverIO/Appium. Later phases add agent workflows through the OpenAI Agents SDK and workflow events through SSE.
 
 ## Repository
 - frontend/ — web UI
@@ -22,4 +30,4 @@ Flutter Web; Java 21/Spring Boot/PostgreSQL; Python/FastAPI/OpenAI Agents SDK; N
 - infrastructure/ — local infrastructure
 - docs/ — product and engineering specifications
 
-This is a context starter kit, not an implemented application. Deployment is deferred.
+Phase 1 implements the local foundation and synthetic Android demo.

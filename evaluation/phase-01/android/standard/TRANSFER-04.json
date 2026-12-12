@@ -1,0 +1,16 @@
+{
+  "criterion": "TRANSFER-04",
+  "buildMode": "standard",
+  "androidSerial": "emulator-5554",
+  "amount": "250.01",
+  "expected": {
+    "status": "Insufficient funds.",
+    "balance": "$250.00"
+  },
+  "actual": {
+    "status": "Insufficient funds.",
+    "balance": "$250.00"
+  },
+  "outcome": "passed",
+  "screenshot": "TRANSFER-04.png"
+}

@@ -6,7 +6,8 @@ plugins {
 
 android {
     namespace = "ai.taptest.taptest_sample_bank"
-    compileSdk = flutter.compileSdkVersion
+    // The Appium integration server brings in permission_handler_android.
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {

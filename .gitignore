@@ -1,0 +1,7 @@
+.env
+.env.*
+!.env.example
+
+/backend/target/
+/ai-service/.venv/
+__pycache__/

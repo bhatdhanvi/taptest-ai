@@ -1,0 +1,10 @@
+[project]
+name = "taptest-ai-service"
+version = "0.1.0"
+description = "Local model integration for TapTest AI"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi>=0.115,<1",
+    "openai>=2,<3",
+    "uvicorn>=0.35,<1",
+]
